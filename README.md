@@ -9,6 +9,8 @@ It isn't meant to replace or compete with the original. Others are welcome to us
 Each change lives on its own branch so it's easy to review, and is merged into the default branch.
 
 - **Offline accounts** (`feature/offline-accounts`): offline accounts can be added and used without a Microsoft account.
+- **No updater** (`feature/disable-updater`): the built-in updater is disabled, so a build never replaces itself with an official Prism Launcher release.
+- **Platform label** (`feature/platform-label`): builds identify themselves as `no-ms` instead of `official`.
 
 ## Building
 

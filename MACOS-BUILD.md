@@ -68,7 +68,7 @@ export Qt6_DIR=~/Qt/6.11.2/macos
 export PATH="$Qt6_DIR/bin:$PATH"
 
 export ARTIFACT_NAME=macOS-Qt6
-export BUILD_PLATFORM=mehdi-bennouna   # upstream's CI uses "official"
+export BUILD_PLATFORM=no-ms            # upstream's CI uses "official"
 export CMAKE_OSX_ARCHITECTURES="x86_64;arm64"
 export MACOSX_DEPLOYMENT_TARGET=13.0
 
@@ -141,7 +141,9 @@ app does not touch them.
   System Settings → Privacy & Security.
 - Without full Xcode 26 the liquid glass icons are skipped and the regular icon
   is used.
-- The built-in updater still points at Prism Launcher's own update feed.
+- The updater is disabled, so the app never offers to replace itself with an
+  official release. To update, build a newer version.
+- The About dialog shows the platform as `no-ms` instead of `official`.
 
 ## Updating to a newer release
 

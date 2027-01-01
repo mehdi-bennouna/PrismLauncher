@@ -14,6 +14,8 @@ Each change lives on its own branch so it's easy to review, and is merged into t
 
 Build it from source like Prism Launcher itself. See the [build instructions](https://prismlauncher.org/wiki/development/build-instructions) for the steps and dependencies. No prebuilt binaries are provided.
 
+On macOS, [MACOS-BUILD.md](MACOS-BUILD.md) has the steps to build it and create the `.dmg` the same way Prism Launcher's CI does.
+
 ## About Prism Launcher
 
 For the real project, documentation, downloads and support, go to the original:

@@ -112,17 +112,23 @@ cd ..
 The result is `PrismLauncher.dmg` (and `PrismLauncher.zip`) in the repository
 root.
 
-The install step prints `codesign verification error` lines. That is expected:
-bundling Qt into the app invalidates the signatures, and the `codesign` command
-after it signs the finished bundle. `hdiutil` also prints a deprecation
-warning, which can be ignored.
+The install step prints `Codesign signing error` and
+`codesign verification error` lines that end in
+`code object is not signed at all`. That is expected: bundling Qt into the app
+invalidates the signatures, and the `codesign` command after it signs the
+finished bundle. `hdiutil` also prints a deprecation warning, which can be
+ignored.
 
 ### 6. Check the result
 
 ```sh
 codesign --verify --deep --strict "install/Prism Launcher.app"   # prints nothing on success
 lipo -archs "install/Prism Launcher.app/Contents/MacOS/prismlauncher"   # x86_64 arm64
+find "install/Prism Launcher.app" -type f -exec otool -L {} + 2>/dev/null | grep -c /opt/homebrew   # 0
 ```
+
+The last line counts references to Homebrew libraries. It must be `0` for the
+app to run on a Mac that does not have Homebrew.
 
 ## Installing
 
@@ -163,6 +169,11 @@ and 5. If the build fails after a large upstream change, delete `build/` and
 For a build you only run on this Mac, Homebrew's Qt and libraries avoid the Qt
 download and the vcpkg step. The result is Apple Silicon only and uses whatever
 Qt version Homebrew ships, so it is not the same as upstream's build.
+
+It is also not self-contained. The bundled Qt frameworks load about 20
+libraries from `/opt/homebrew` at launch, so the app only starts on a Mac that
+has those Homebrew packages installed, and it stops working if they are
+removed. The Homebrew check in step 6 does not print `0` for this build.
 
 ```sh
 brew install cmake ninja pkgconf extra-cmake-modules \
